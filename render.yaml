@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: openlab-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: OPENLAB_HOSTED
+        value: "true"
+      - key: HF_TOKEN
+        sync: false

@@ -15,8 +15,8 @@ from utils.error_handler import configure_logging  # noqa: E402
 
 HOSTED_NOTICE = (
     "**Hosted demo.** Ollama is not available here, so only Hugging Face hosted models can generate "
-    "text, and only if the Space owner configured a token. Model Explorer works without one. "
-    "Saved experiments are shared by all visitors and may be erased when the Space restarts. "
+    "text, and only if `HF_TOKEN` is configured. Model Explorer works without one. "
+    "Saved experiments are shared by all visitors and may be erased when the server restarts. "
     "For the full local experience, run OpenLab AI on your own machine with Ollama."
 )
 

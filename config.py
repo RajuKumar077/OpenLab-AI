@@ -11,10 +11,17 @@ BASE_DIR = Path(__file__).resolve().parent
 
 def _int_env(name: str, default: int) -> int:
     """Read an integer environment variable, falling back to a default."""
+    raw = (os.getenv(name) or "").strip()
+    if not raw:
+        return default
     try:
-        return int(os.getenv(name, default))
+        return int(raw)
     except ValueError:
         return default
+
+
+def _bool_env(name: str) -> bool:
+    return (os.getenv(name) or "").strip().lower() in ("1", "true", "yes")
 
 
 @dataclass(frozen=True)
@@ -25,7 +32,7 @@ class Settings:
     data_dir: Path
     host: str
     port: int
-    is_hosted: bool  # True when running inside a Hugging Face Space
+    is_hosted: bool  # True when running on a cloud host (HF Spaces, Render, etc.)
 
     @property
     def db_path(self) -> Path:
@@ -38,13 +45,14 @@ class Settings:
 
 def load_settings() -> Settings:
     load_dotenv(BASE_DIR / ".env")
-    is_hosted = "SPACE_ID" in os.environ
+    is_hosted = "SPACE_ID" in os.environ or "RENDER" in os.environ or _bool_env("OPENLAB_HOSTED")
+    bind_all = is_hosted or bool((os.getenv("PORT") or "").strip())
     return Settings(
         ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/"),
         hf_token=(os.getenv("HF_TOKEN") or "").strip() or None,
         request_timeout=_int_env("OPENLAB_REQUEST_TIMEOUT", 120),
         data_dir=Path(os.getenv("OPENLAB_DATA_DIR") or BASE_DIR / "data"),
-        host="0.0.0.0" if is_hosted else "127.0.0.1",
-        port=_int_env("GRADIO_SERVER_PORT", 7860),
+        host=(os.getenv("GRADIO_SERVER_NAME") or "").strip() or ("0.0.0.0" if bind_all else "127.0.0.1"),
+        port=_int_env("GRADIO_SERVER_PORT", _int_env("PORT", 7860)),
         is_hosted=is_hosted,
     )
