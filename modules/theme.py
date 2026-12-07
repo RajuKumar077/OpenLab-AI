@@ -131,6 +131,16 @@ APPLE_CSS = """
     -moz-osx-font-smoothing: grayscale;
 }
 
+@media (min-width: 1024px) {
+    .gradio-container {
+        max-width: none !important;
+        width: 100% !important;
+        min-height: 100vh;
+        box-sizing: border-box;
+        padding: 28px clamp(24px, 3vw, 56px) 48px !important;
+    }
+}
+
 /* Hero header */
 .openlab-hero {
     display: flex;

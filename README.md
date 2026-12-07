@@ -27,6 +27,12 @@ settings, compare two models side by side, and keep measurable records of every 
 
 Total cost: **₹0**. No paid API is used or required.
 
+## Responsive interface
+
+The interface adapts to the available screen size. On desktop displays (1024px and wider), it expands
+to use the full available width and at least the viewport height. On smaller screens, it keeps a
+centered, more compact layout. No configuration is needed.
+
 ## Architecture
 
 ```
