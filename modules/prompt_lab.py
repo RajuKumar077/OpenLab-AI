@@ -39,10 +39,11 @@ def _format_run(result: GenerationResult, params: GenerationParams) -> str:
 def build(ctx: AppContext) -> list[tuple[gr.Dropdown, int]]:
     gr.Markdown(
         "Write prompts, change sampling settings and see how the output changes. "
-        "Every run is saved automatically so you can replay it later."
+        "Every run is saved automatically so you can replay it later.",
+        elem_classes=["openlab-tab-intro"],
     )
-    with gr.Row():
-        with gr.Column(scale=1, min_width=320):
+    with gr.Row(equal_height=False):
+        with gr.Column(scale=1, min_width=320, elem_classes=["openlab-card"]):
             model = model_dropdown(ctx, "Model")
             template = gr.Dropdown(template_names(), value=None, label="Prompt template")
             temperature, top_p, max_tokens = generation_controls()
@@ -57,7 +58,7 @@ def build(ctx: AppContext) -> list[tuple[gr.Dropdown, int]]:
                 with gr.Row():
                     replay_button = gr.Button("Load into editor")
                     refresh_saved = gr.Button("Refresh list")
-        with gr.Column(scale=2):
+        with gr.Column(scale=2, elem_classes=["openlab-card"]):
             system_prompt = gr.Textbox(label="System prompt", lines=4)
             user_prompt = gr.Textbox(label="User prompt", lines=6)
             run_button = gr.Button("Run", variant="primary")

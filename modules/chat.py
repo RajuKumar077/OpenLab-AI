@@ -15,15 +15,15 @@ DEFAULT_SYSTEM_PROMPT = "You are a helpful, accurate assistant."
 
 def build(ctx: AppContext) -> list[tuple[gr.Dropdown, int]]:
     """Create the tab contents. Returns (dropdown, default index) pairs for the load-time refresh."""
-    gr.Markdown("Chat with a model. History is kept for this session; export it any time.")
-    with gr.Row():
-        with gr.Column(scale=1, min_width=300):
+    gr.Markdown("Chat with a model. History is kept for this session; export it any time.", elem_classes=["openlab-tab-intro"])
+    with gr.Row(equal_height=False):
+        with gr.Column(scale=1, min_width=300, elem_classes=["openlab-card"]):
             model = model_dropdown(ctx, "Model")
             refresh = gr.Button("Refresh models", size="sm")
             system_prompt = gr.Textbox(label="System prompt", value=DEFAULT_SYSTEM_PROMPT, lines=4)
             with gr.Accordion("Generation settings", open=False):
                 temperature, top_p, max_tokens = generation_controls()
-        with gr.Column(scale=3):
+        with gr.Column(scale=3, elem_classes=["openlab-card"]):
             chatbot = gr.Chatbot(type="messages", label="Conversation", height=480, show_copy_button=True)
             metrics = gr.Markdown()
             message = gr.Textbox(

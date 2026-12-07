@@ -11,6 +11,7 @@ from config import load_settings  # noqa: E402
 from core.context import AppContext, build_context  # noqa: E402
 from modules import analytics, chat, model_arena, model_explorer, prompt_lab  # noqa: E402
 from modules.common import dropdown_update  # noqa: E402
+from modules.theme import APPLE_CSS, HERO_HTML, apple_theme  # noqa: E402
 from utils.error_handler import configure_logging  # noqa: E402
 
 HOSTED_NOTICE = (
@@ -22,14 +23,11 @@ HOSTED_NOTICE = (
 
 
 def create_app(ctx: AppContext) -> gr.Blocks:
-    with gr.Blocks(title="OpenLab AI", theme=gr.themes.Soft()) as demo:
-        gr.Markdown(
-            "# 🧪 OpenLab AI\n"
-            "Discover, run, tune and compare open-source language models in one place."
-        )
+    with gr.Blocks(title="OpenLab AI", theme=apple_theme(), css=APPLE_CSS) as demo:
+        gr.HTML(HERO_HTML)
         if ctx.settings.is_hosted:
-            gr.Markdown(HOSTED_NOTICE)
-        with gr.Accordion("Provider status", open=False):
+            gr.Markdown(HOSTED_NOTICE, elem_classes=["openlab-notice"])
+        with gr.Accordion("Providers & availability", open=False, elem_classes=["openlab-card"]):
             status = gr.Markdown()
 
         # Each module returns the model dropdowns it created, with the default

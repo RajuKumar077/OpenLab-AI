@@ -78,28 +78,31 @@ def describe_model(details: HubModelDetails) -> str:
 def build(ctx: AppContext) -> None:
     gr.Markdown(
         "Search the Hugging Face Hub. A model being **listed** does not mean it can be **run**: "
-        "the details panel shows which inference options exist."
+        "the details panel shows which inference options exist.",
+        elem_classes=["openlab-tab-intro"],
     )
-    with gr.Accordion("OpenLab curated models", open=False):
+    with gr.Accordion("OpenLab curated models", open=False, elem_classes=["openlab-card"]):
         curated = gr.Dataframe(value=ctx.registry.curated_table(), interactive=False, wrap=True)
         refresh_curated = gr.Button("Refresh availability", size="sm")
-    with gr.Row():
-        query = gr.Textbox(label="Search", placeholder="e.g. qwen, mistral, gemma", scale=3)
-        task = gr.Dropdown(TASKS, value="text-generation", label="Task", scale=2)
-        sort = gr.Dropdown(SORTS, value="downloads", label="Sort by", scale=2)
-    with gr.Row():
-        limit = gr.Slider(5, 50, value=20, step=5, label="Results")
-        gguf_only = gr.Checkbox(label="GGUF only (runnable in Ollama)")
-        search_button = gr.Button("Search", variant="primary")
+    with gr.Column(elem_classes=["openlab-card"]):
+        with gr.Row():
+            query = gr.Textbox(label="Search", placeholder="e.g. qwen, mistral, gemma", scale=3)
+            task = gr.Dropdown(TASKS, value="text-generation", label="Task", scale=2)
+            sort = gr.Dropdown(SORTS, value="downloads", label="Sort by", scale=2)
+        with gr.Row():
+            limit = gr.Slider(5, 50, value=20, step=5, label="Results")
+            gguf_only = gr.Checkbox(label="GGUF only (runnable in Ollama)")
+            search_button = gr.Button("Search", variant="primary")
     results = gr.Dataframe(
         headers=RESULT_COLUMNS, interactive=False, wrap=True, label="Results (click a row to select it)"
     )
-    with gr.Row():
-        repo_id = gr.Textbox(label="Model id", placeholder="owner/name", scale=4)
-        details_button = gr.Button("Show details", scale=1)
-    details = gr.Markdown()
-    with gr.Accordion("Model card excerpt", open=False):
-        card = gr.Markdown()
+    with gr.Column(elem_classes=["openlab-card"]):
+        with gr.Row():
+            repo_id = gr.Textbox(label="Model id", placeholder="owner/name", scale=4)
+            details_button = gr.Button("Show details", scale=1, variant="primary")
+        details = gr.Markdown()
+        with gr.Accordion("Model card excerpt", open=False):
+            card = gr.Markdown()
 
     def search(query_text, task_value, sort_value, limit_value, gguf_value):
         try:

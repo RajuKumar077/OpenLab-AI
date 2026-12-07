@@ -27,20 +27,25 @@ def _history_view(frame: pd.DataFrame) -> pd.DataFrame:
 
 def build(ctx: AppContext, tab: gr.Tab) -> None:
     """Create the tab contents; the tables reload each time the tab is opened."""
-    gr.Markdown("Everything you run is stored locally in SQLite. Use this tab to compare models and export data.")
-    with gr.Row():
+    gr.Markdown(
+        "Everything you run is stored locally in SQLite. Use this tab to compare models and export data.",
+        elem_classes=["openlab-tab-intro"],
+    )
+    with gr.Row(elem_classes=["openlab-card"]):
         kind = gr.Dropdown(KINDS, value="", label="Show", scale=2)
         refresh = gr.Button("Refresh", scale=1)
     stats = gr.Markdown()
-    gr.Markdown("### Model performance")
-    summary_table = gr.Dataframe(interactive=False, wrap=True)
-    latency_plot = gr.BarPlot(x="Model", y="Avg latency (s)", title="Average latency by model (lower is faster)")
-    gr.Markdown("### History (latest 200)")
-    history_table = gr.Dataframe(interactive=False, wrap=True)
-    with gr.Row():
-        export_csv = gr.Button("Export CSV")
-        export_json = gr.Button("Export JSON")
-    export_file = gr.File(label="Download", visible=False)
+    with gr.Column(elem_classes=["openlab-card"]):
+        gr.Markdown("### Model performance")
+        summary_table = gr.Dataframe(interactive=False, wrap=True)
+        latency_plot = gr.BarPlot(x="Model", y="Avg latency (s)", title="Average latency by model (lower is faster)")
+    with gr.Column(elem_classes=["openlab-card"]):
+        gr.Markdown("### History (latest 200)")
+        history_table = gr.Dataframe(interactive=False, wrap=True)
+        with gr.Row():
+            export_csv = gr.Button("Export CSV")
+            export_json = gr.Button("Export JSON")
+        export_file = gr.File(label="Download", visible=False)
 
     def load(kind_value):
         try:

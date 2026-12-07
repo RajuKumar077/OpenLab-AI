@@ -34,30 +34,31 @@ def _with_metrics(result: GenerationResult) -> str:
 def build(ctx: AppContext) -> list[tuple[gr.Dropdown, int]]:
     gr.Markdown(
         "Send one prompt to two models and compare. Models run **one after the other** so each "
-        "latency is measured without the other competing for your GPU."
+        "latency is measured without the other competing for your GPU.",
+        elem_classes=["openlab-tab-intro"],
     )
-    with gr.Row():
+    with gr.Row(elem_classes=["openlab-card"]):
         model_a = model_dropdown(ctx, "Model A", 0)
         model_b = model_dropdown(ctx, "Model B", 1)
         refresh = gr.Button("Refresh models", size="sm")
-    with gr.Row():
-        with gr.Column(scale=1, min_width=300):
+    with gr.Row(equal_height=False):
+        with gr.Column(scale=1, min_width=300, elem_classes=["openlab-card"]):
             system_prompt = gr.Textbox(label="System prompt (optional)", lines=3)
             with gr.Accordion("Generation settings", open=False):
                 temperature, top_p, max_tokens = generation_controls()
-        with gr.Column(scale=2):
+        with gr.Column(scale=2, elem_classes=["openlab-card"]):
             user_prompt = gr.Textbox(label="Prompt", lines=5)
             run_button = gr.Button("Run comparison", variant="primary")
     with gr.Row():
-        with gr.Column():
+        with gr.Column(elem_classes=["openlab-card"]):
             gr.Markdown("### Model A")
             output_a = gr.Markdown()
-        with gr.Column():
+        with gr.Column(elem_classes=["openlab-card"]):
             gr.Markdown("### Model B")
             output_b = gr.Markdown()
     summary = gr.Markdown()
 
-    with gr.Group(visible=False) as judging:
+    with gr.Group(visible=False, elem_classes=["openlab-card"]) as judging:
         gr.Markdown("### Your verdict")
         verdict = gr.Radio(VERDICT_CHOICES, value="tie", label="Which response is better?")
         with gr.Row():
